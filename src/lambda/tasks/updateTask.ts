@@ -16,7 +16,7 @@ const updateTask = async (event: APIGatewayProxyEvent) => {
     return apiResponse(200, updatedTask);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return apiResponse(400, { error: 'Invalid input', details: error.errors });
+      return apiResponse(400, { error: 'Invalid input', details: error.issues });
     }
     throw error;
   }
